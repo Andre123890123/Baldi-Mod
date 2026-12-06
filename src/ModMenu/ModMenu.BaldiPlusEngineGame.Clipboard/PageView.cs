@@ -156,7 +156,7 @@ internal sealed class PageView
 	private float GroupHeader(string label, float width, float y)
 	{
 		var text = UiFactory.Text("Group " + label, _content, AssetNames.Font18, label);
-		text.color = UiFactory.Red;
+		text.color = UiFactory.Ink;
 		var textWidth = Mathf.Min(Mathf.Ceil(text.GetPreferredValues(label).x), width - SettingRow.LabelX - 20f);
 		text.rectTransform.PlaceTopLeft(SettingRow.LabelX, y, textWidth, GroupHeaderHeight);
 		UiFactory.Ellipsis(text);

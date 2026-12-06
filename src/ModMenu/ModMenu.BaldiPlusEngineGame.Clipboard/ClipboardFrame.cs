@@ -19,21 +19,21 @@ internal sealed class ClipboardFrame
 		var height = source.rect.height;
 		if (source.rect.width < SourceWidth)
 		{
-			UiFactory.Image("Whole", Rect, source).rectTransform.Stretch();
+			Dark(UiFactory.Image("Whole", Rect, source)).rectTransform.Stretch();
 			Rect.sizeDelta = new Vector2(SourceWidth, ClipboardLayout.CanvasHeight);
 			return;
 		}
-		var left = UiFactory.Image("Left", Rect, Slice(source, 0f, Edge)).rectTransform;
+		var left = Dark(UiFactory.Image("Left", Rect, Slice(source, 0f, Edge))).rectTransform;
 		left.anchorMin = new Vector2(0f, 0.5f);
 		left.anchorMax = new Vector2(0f, 0.5f);
 		left.pivot = new Vector2(0f, 0.5f);
 		left.anchoredPosition = Vector2.zero;
-		var right = UiFactory.Image("Right", Rect, Slice(source, SourceWidth - Edge, Edge)).rectTransform;
+		var right = Dark(UiFactory.Image("Right", Rect, Slice(source, SourceWidth - Edge, Edge))).rectTransform;
 		right.anchorMin = new Vector2(1f, 0.5f);
 		right.anchorMax = new Vector2(1f, 0.5f);
 		right.pivot = new Vector2(1f, 0.5f);
 		right.anchoredPosition = Vector2.zero;
-		var middle = UiFactory.Image("Middle", Rect, Slice(source, Edge, SourceWidth - 2f * Edge), Image.Type.Tiled).rectTransform;
+		var middle = Dark(UiFactory.Image("Middle", Rect, Slice(source, Edge, SourceWidth - 2f * Edge), Image.Type.Tiled)).rectTransform;
 		middle.anchorMin = new Vector2(0f, 0.5f);
 		middle.anchorMax = new Vector2(1f, 0.5f);
 		middle.pivot = new Vector2(0.5f, 0.5f);
@@ -45,6 +45,12 @@ internal sealed class ClipboardFrame
 	public void SetWidth(float width)
 	{
 		Rect.sizeDelta = new Vector2(Mathf.Max(width, 2f * Edge), Rect.sizeDelta.y);
+	}
+
+	private static Image Dark(Image image)
+	{
+		image.color = new Color(0.28f, 0.28f, 0.28f, 1f);
+		return image;
 	}
 
 	private static Sprite Slice(Sprite source, float x, float width)

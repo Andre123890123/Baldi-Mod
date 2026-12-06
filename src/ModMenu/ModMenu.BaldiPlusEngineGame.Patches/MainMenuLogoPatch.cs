@@ -55,63 +55,31 @@ internal static class MainMenuLogoPatch
 
 	private static void ApplyDarkTheme(Scene scene)
 	{
-		Color panel = new Color(0.14f, 0.14f, 0.14f, 1f);
-		Color buttonNormal = new Color(0.20f, 0.20f, 0.20f, 1f);
+		Color pitchBlack = Color.black;
 
-		// Main-menu submenus can live on separate canvases, outside MainMenu's
-		// transform. Process every root object in the active menu scene.
+		// Only recolour objects explicitly identified as the scene backdrop.
+		// Leave buttons, panels, icons, decorative images, and text untouched.
 		foreach (GameObject sceneRoot in scene.GetRootGameObjects())
 		{
 			foreach (var image in sceneRoot.GetComponentsInChildren<Image>(true))
 			{
 				string objectName = image.gameObject.name.ToLowerInvariant();
-				if (IsArtwork(objectName))
-					continue;
-
-				// Tint all UI surfaces, not just objects with "Panel" in
-				// their names. Several game menus use generic Image objects.
-				image.color = new Color(panel.r, panel.g, panel.b, image.color.a);
+				if (objectName.Contains("background") || objectName.Contains("backdrop"))
+					image.color = new Color(0f, 0f, 0f, image.color.a);
 			}
 
 			foreach (var rawImage in sceneRoot.GetComponentsInChildren<RawImage>(true))
 			{
 				string objectName = rawImage.gameObject.name.ToLowerInvariant();
-				if (!IsArtwork(objectName))
-					rawImage.color = new Color(panel.r, panel.g, panel.b, rawImage.color.a);
+				if (objectName.Contains("background") || objectName.Contains("backdrop"))
+					rawImage.color = new Color(0f, 0f, 0f, rawImage.color.a);
 			}
 
-			foreach (var button in sceneRoot.GetComponentsInChildren<Button>(true))
-			{
-				ColorBlock colors = button.colors;
-				colors.normalColor = buttonNormal;
-				colors.highlightedColor = new Color(0.31f, 0.31f, 0.31f, 1f);
-				colors.pressedColor = new Color(0.10f, 0.10f, 0.10f, 1f);
-				colors.selectedColor = new Color(0.25f, 0.25f, 0.25f, 1f);
-				colors.disabledColor = new Color(0.13f, 0.13f, 0.13f, 0.65f);
-				button.colors = colors;
-			}
-
-			foreach (var text in sceneRoot.GetComponentsInChildren<TMP_Text>(true))
-			{
-				string objectName = text.gameObject.name.ToLowerInvariant();
-				if (!objectName.Contains("logo"))
-					text.color = Color.white;
-			}
-
-			foreach (var text in sceneRoot.GetComponentsInChildren<Text>(true))
-			{
-				string objectName = text.gameObject.name.ToLowerInvariant();
-				if (!objectName.Contains("logo"))
-					text.color = Color.white;
-			}
-
-			// The title-screen backdrop may be a SpriteRenderer rather than
-			// a Canvas Image. Only tint objects explicitly named as backdrops.
 			foreach (var sprite in sceneRoot.GetComponentsInChildren<SpriteRenderer>(true))
 			{
 				string objectName = sprite.gameObject.name.ToLowerInvariant();
 				if (objectName.Contains("background") || objectName.Contains("backdrop"))
-					sprite.color = new Color(0.14f, 0.14f, 0.14f, sprite.color.a);
+					sprite.color = new Color(0f, 0f, 0f, sprite.color.a);
 			}
 
 			foreach (var renderer in sceneRoot.GetComponentsInChildren<Renderer>(true))
@@ -123,28 +91,18 @@ internal static class MainMenuLogoPatch
 					foreach (var material in renderer.materials)
 					{
 						if (material != null && material.HasProperty("_Color"))
-							material.color = new Color(0.14f, 0.14f, 0.14f, material.color.a);
+							material.color = new Color(0f, 0f, 0f, material.color.a);
 					}
 				}
 			}
 		}
 
-		// Also set the scene camera's clear colour, which is visible wherever
-		// the title-screen backdrop does not cover the full viewport.
+		// Any uncovered area of the menu viewport should also be pure black.
 		foreach (var camera in Resources.FindObjectsOfTypeAll<Camera>())
 		{
 			if (camera.gameObject.scene == scene && camera.clearFlags == CameraClearFlags.SolidColor)
-				camera.backgroundColor = new Color(0.08f, 0.08f, 0.08f, 1f);
+				camera.backgroundColor = pitchBlack;
 		}
-	}
-
-	private static bool IsArtwork(string objectName)
-	{
-		return objectName.Contains("logo") ||
-			objectName.Contains("icon") ||
-			objectName.Contains("cursor") ||
-			objectName.Contains("portrait") ||
-			objectName.Contains("character");
 	}
 
 	internal static (TMP_Text? label, TMP_Text? above) Find()

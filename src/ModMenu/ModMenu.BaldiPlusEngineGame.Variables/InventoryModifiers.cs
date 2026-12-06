@@ -61,8 +61,19 @@ public class InventoryModifiers : IModifiers
 	internal static List<ItemObject> Giveable(List<ItemObject> seen)
 	{
 		var comparer = new ItemObjectEqualityComparer();
-		var choices = new List<ItemObject>(seen);
-		choices.AddRange(StudentToys().Where(toy => !choices.Contains(toy, comparer)));
+
+		// Include every valid ItemObject asset loaded by Unity, not only items
+		// that have already appeared in the current session.
+		var choices = Resources.FindObjectsOfTypeAll<ItemObject>()
+			.Where(item => item != null && item.item != null)
+			.Concat(seen)
+			.Concat(StudentToys())
+			.Where(item => item != null && item.item != null)
+			.Distinct(comparer)
+			.OrderBy(item => item.itemType)
+			.ThenBy(item => EnglishGameText.Get(item.nameKey), StringComparer.OrdinalIgnoreCase)
+			.ToList();
+
 		return choices;
 	}
 

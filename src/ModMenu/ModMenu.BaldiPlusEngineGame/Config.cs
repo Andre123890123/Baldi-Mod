@@ -51,7 +51,7 @@ internal class Config
 
 	private Config(ConfigFile file)
 	{
-		_modMenuKey = file.Bind(MenuSection, "Open key", new KeyboardShortcut(KeyCode.Tab), "Key that opens and closes the menu.");
+		_modMenuKey = file.Bind(MenuSection, "Open key", new KeyboardShortcut(KeyCode.Mouse3), "Key that opens and closes the menu.");
 		_menuLanguage = file.Bind(MenuSection, "Language", MenuLanguage.Auto, "Menu language. Auto: Russian when CyrillicPlus is installed, English otherwise.");
 		_characterSpawnActivation = file.Bind(MenuSection, "Character activation distance", 5f, "A character spawned from the menu stays see-through and harmless until the player is this many tiles away.");
 		_jumpKey = file.Bind(KeysSection, "Jump", new KeyboardShortcut(KeyCode.Mouse0), "Jump key for Jump Anywhere and HL1 Movement.");

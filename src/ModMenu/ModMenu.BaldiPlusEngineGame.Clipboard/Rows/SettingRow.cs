@@ -133,7 +133,7 @@ internal abstract class SettingRow : MonoBehaviour
 		var text = Text(Entry.Label);
 		if (KeptManager.IsKept(Entry))
 		{
-			text = "<color=#1E8C1E>" + text + "</color>";
+			text = "<color=#FFFFFF>" + text + "</color>";
 		}
 		return BindManager.KeyOf(Entry) is KeyCode key ? text + " <color=#808080>[" + key + "]</color>" : text;
 	}

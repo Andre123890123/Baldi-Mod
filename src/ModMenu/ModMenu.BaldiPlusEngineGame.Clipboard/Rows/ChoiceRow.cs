@@ -33,7 +33,7 @@ internal sealed class ChoiceRow : SettingRow
 			{
 				Open();
 			}
-		}, hover => _value.color = hover && _dropdown == true ? UiFactory.Red : UiFactory.Ink);
+		}, hover => _value.color = UiFactory.Ink);
 		Layout(false);
 	}
 

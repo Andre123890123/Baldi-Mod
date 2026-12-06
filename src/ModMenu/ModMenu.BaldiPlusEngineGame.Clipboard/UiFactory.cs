@@ -11,11 +11,11 @@ namespace ModMenu.BaldiPlusEngineGame.Clipboard;
 
 internal static class UiFactory
 {
-	public static readonly Color Ink = Color.black;
+	public static readonly Color Ink = Color.white;
 
 	public static readonly Color Red = new Color32(0xBD, 0x0F, 0x09, 0xFF);
 
-	public static readonly Color Grey = new Color32(0x80, 0x80, 0x80, 0xFF);
+	public static readonly Color Grey = Color.white;
 
 	public static RectTransform Rect(string name, Transform parent)
 	{

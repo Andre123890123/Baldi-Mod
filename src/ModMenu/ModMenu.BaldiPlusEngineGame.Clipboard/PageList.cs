@@ -74,7 +74,7 @@ internal sealed class PageList
 			var label = UiFactory.Text("Page " + _labels[i], _root, AssetNames.Font18, _labels[i]);
 			label.rectTransform.Place(new Vector2(_geometry.ListLeft + _geometry.ListWidth / 2f + 2f, y), new Vector2(_geometry.ListWidth - 16f, RowStep));
 			UiFactory.Ellipsis(label);
-			UiFactory.Clickable(label, () => _pick(index), hover => label.color = hover ? UiFactory.Red : UiFactory.Ink);
+			UiFactory.Clickable(label, () => _pick(index), hover => label.color = UiFactory.Ink);
 		}
 		if (_labels.Count > PageListPaging.RowsPerScreen)
 		{

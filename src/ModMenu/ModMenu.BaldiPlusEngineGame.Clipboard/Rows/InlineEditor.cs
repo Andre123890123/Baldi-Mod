@@ -42,7 +42,7 @@ internal sealed class InlineEditor
 
 	public void Begin()
 	{
-		_input.textComponent.color = UiFactory.Ink;
+		_input.textComponent.color = UiFactory.InputInk;
 		_input.text = _current();
 		_input.gameObject.SetActive(true);
 		Display.enabled = false;

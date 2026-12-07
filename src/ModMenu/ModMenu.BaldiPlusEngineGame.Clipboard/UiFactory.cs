@@ -13,6 +13,8 @@ internal static class UiFactory
 {
 	public static readonly Color Ink = Color.white;
 
+	public static readonly Color InputInk = Color.black;
+
 	public static readonly Color Red = new Color32(0xBD, 0x0F, 0x09, 0xFF);
 
 	public static readonly Color Grey = Color.white;
@@ -140,9 +142,12 @@ internal static class UiFactory
 		area.gameObject.AddComponent<RectMask2D>();
 		var text = Text("Text", area, font, string.Empty);
 		text.rectTransform.Stretch();
+		// Input frames are light, so keep editable text readable even though
+		// the rest of the clipboard UI uses white text on its dark background.
+		text.color = InputInk;
 		var placeholder = Text("Placeholder", area, font, string.Empty);
 		placeholder.rectTransform.Stretch();
-		placeholder.color = Grey;
+		placeholder.color = InputInk;
 		var input = go.AddComponent<TMP_InputField>();
 		input.transition = Selectable.Transition.None;
 		input.targetGraphic = frame;
@@ -155,7 +160,7 @@ internal static class UiFactory
 		input.lineType = TMP_InputField.LineType.SingleLine;
 		input.richText = false;
 		input.customCaretColor = true;
-		input.caretColor = Ink;
+		input.caretColor = InputInk;
 		input.caretWidth = 1;
 		input.selectionColor = new Color(Red.r, Red.g, Red.b, 0.35f);
 		input.onFocusSelectAll = true;

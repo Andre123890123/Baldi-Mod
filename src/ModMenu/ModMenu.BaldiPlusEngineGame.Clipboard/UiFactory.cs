@@ -80,7 +80,7 @@ internal static class UiFactory
 		var frame = Image(name, parent, GameAssets.FrameSprite, UnityEngine.UI.Image.Type.Sliced);
 		// Clipboard panels, dialogs, buttons, and selection highlights use a
 		// dark surface so the global white text remains readable.
-		frame.color = new Color(0.28f, 0.28f, 0.28f, 1f);
+		frame.color = new Color(0.10f, 0.10f, 0.10f, 1f);
 		return frame;
 	}
 

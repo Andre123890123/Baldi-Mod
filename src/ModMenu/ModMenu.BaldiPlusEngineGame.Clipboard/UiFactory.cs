@@ -77,7 +77,11 @@ internal static class UiFactory
 
 	public static Image Frame(string name, Transform parent)
 	{
-		return Image(name, parent, GameAssets.FrameSprite, UnityEngine.UI.Image.Type.Sliced);
+		var frame = Image(name, parent, GameAssets.FrameSprite, UnityEngine.UI.Image.Type.Sliced);
+		// Clipboard panels, dialogs, buttons, and selection highlights use a
+		// dark surface so the global white text remains readable.
+		frame.color = new Color(0.28f, 0.28f, 0.28f, 1f);
+		return frame;
 	}
 
 	public static Image Fill(string name, Transform parent, Color color)
@@ -132,6 +136,8 @@ internal static class UiFactory
 	public static TMP_InputField Input(string name, Transform parent, string font, float width, float height)
 	{
 		var frame = Frame(name, parent);
+		// Text-entry fields intentionally remain light, with dark input text.
+		frame.color = Color.white;
 		frame.raycastTarget = true;
 		frame.rectTransform.sizeDelta = new Vector2(width, height);
 		var go = frame.gameObject;

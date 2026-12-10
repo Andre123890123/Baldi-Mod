@@ -69,6 +69,7 @@ internal sealed class PageList
 			if (i == _selected)
 			{
 				var frame = UiFactory.Frame("Selected", _root);
+				frame.color = UiFactory.Red;
 				frame.rectTransform.Place(new Vector2(_geometry.ListLeft + _geometry.ListWidth / 2f, y), new Vector2(_geometry.ListWidth, RowStep));
 			}
 			var label = UiFactory.Text("Page " + _labels[i], _root, AssetNames.Font18, _labels[i]);

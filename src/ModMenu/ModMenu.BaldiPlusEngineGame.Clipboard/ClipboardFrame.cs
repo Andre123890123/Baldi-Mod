@@ -49,7 +49,7 @@ internal sealed class ClipboardFrame
 
 	private static Image Dark(Image image)
 	{
-		image.color = new Color(0.28f, 0.28f, 0.28f, 1f);
+		image.color = new Color(0.10f, 0.10f, 0.10f, 1f);
 		return image;
 	}
 
